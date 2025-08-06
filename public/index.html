@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перевірка підписки</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <div id="initial-state">
+            <div class="icon">
+                <img src="https://img.icons8.com/fluency/96/telegram-app.png" alt="Telegram Icon"/>
+            </div>
+            <h1>Перевірка підписки</h1>
+            <p>Натисніть кнопку, щоб перевірити, чи підписані ви на наш канал.</p>
+            <button id="check-button" class="button-primary">Перевірити</button>
+        </div>
+
+        <div id="loading-state" class="hidden">
+            <div class="spinner"></div>
+            <p>Перевіряємо ваші дані...</p>
+        </div>
+
+        <div id="success-state" class="hidden">
+            <div class="icon success">✓</div>
+            <h1>Доступ надано!</h1>
+            <p>Дякуємо за підписку. Ось ваше посилання:</p>
+            <a id="secret-link" href="#" class="button-primary" target="_blank">Отримати контент</a>
+        </div>
+
+        <div id="error-not-subscribed-state" class="hidden">
+            <div class="icon error">✗</div>
+            <h1>Ви не підписані</h1>
+            <p>Будь ласка, підпишіться на наш канал, щоб отримати доступ.</p>
+            <a id="channel-link" href="#" class="button-secondary" target="_blank">Підписатися на канал</a>
+            <button id="retry-button" class="button-primary">Я підписався, перевірити знову</button>
+        </div>
+        
+         <div id="error-general-state" class="hidden">
+            <div class="icon error">!</div>
+            <h1>Сталася помилка</h1>
+            <p id="error-message">Не вдалося виконати перевірку. Спробуйте, будь ласка, пізніше.</p>
+             <button id="retry-button-general" class="button-primary">Спробувати ще</button>
+        </div>
+    </main>
+</body>
+</html>
