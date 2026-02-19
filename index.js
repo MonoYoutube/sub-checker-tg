@@ -50,18 +50,28 @@ app.post('/api/check-sub', async (req, res) => {
 
     if (isMember) {
       const message = "✅ **Дякуємо за підписку!**\n\nТепер вам доступний ексклюзивний контент. Натисніть на кнопку нижче, щоб отримати його.";
-      
-      bot.sendMessage(userId, message, {
+      const photoPath = path.join(__dirname, 'success.jpg');
+
+      bot.sendPhoto(userId, photoPath, {
+        caption: message,
         parse_mode: 'Markdown',
         reply_markup: {
           inline_keyboard: [
             [{
               text: '🎁 Отримати контент',
-              url: process.env.SECRET_LINK || 'https://example.com/secret' 
+              url: process.env.SECRET_LINK
             }]
           ]
         }
-      }).catch(err => console.error("Failed to send message:", err)); 
+      }).catch(err => {
+        console.error("Failed to send photo:", err.message);
+        bot.sendMessage(userId, message, {
+          parse_mode: 'Markdown',
+          reply_markup: {
+            inline_keyboard: [[{ text: '🎁 Отримати контент', url: process.env.SECRET_LINK }]]
+          }
+        });
+      });
     }
 
     res.json({ ok: true, isMember });
