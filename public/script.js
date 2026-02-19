@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    const CHANNEL_URL = 'https://t.me/1223234134134134' // ❗️ Посилання на канал
-    const SECRET_LINK = 'https://example.com/secret'; // ❗️ Посилання перехід після підписки
+
+    const CHANNEL_URL = 'https://t.me/sub_checker_test_01' // ❗️ Посилання на канал
+    const SECRET_LINK = 'https://www.youtube.com/@mono-tubes'; // ❗️ Посилання перехід після підписки
 
     const tg = window.Telegram.WebApp;
-    tg.expand(); 
+    tg.expand();
 
     const states = {
         initial: document.getElementById('initial-state'),
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const checkSubscription = async () => {
         showState('loading');
-        
+
         if (!tg.initDataUnsafe || !tg.initDataUnsafe.user) {
             errorMessage.textContent = 'Не вдалося отримати дані користувача Telegram. Будь ласка, відкрийте додаток через Telegram.';
             showState('errorGeneral');
